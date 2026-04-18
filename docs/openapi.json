@@ -1,0 +1,106 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Sentimental-Alpha API",
+    "description": "Real-time crypto market sentiment analysis with ultra-low latency.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://sentimental-alpha-api.yoursubdomain.workers.dev",
+      "description": "Production Worker Environment"
+    }
+  ],
+  "paths": {
+    "/v1/sentiment": {
+      "get": {
+        "summary": "Get latest sentiment score",
+        "description": "Returns the most recent calculated alpha score and community vibe.",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "score": { "type": "number" },
+                    "community_vibe": { "type": "number" },
+                    "timestamp": { "type": "string" },
+                    "provider": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/insights": {
+      "get": {
+        "summary": "Get market themes and insights",
+        "description": "Returns Gemini-generated qualitative analysis of recent market trends.",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "emotion": { "type": "string" },
+                    "theme": { "type": "string" },
+                    "summary": { "type": "string" },
+                    "timestamp": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze": {
+      "post": {
+        "summary": "Real-time text analysis (Ultra Tier)",
+        "description": "Submit a custom string for instant sentiment and urgency analysis via Groq.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string", "example": "Bitcoin is pumping hard! Moon soon!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "analysis": {
+                      "type": "object",
+                      "properties": {
+                        "score": { "type": "number" },
+                        "urgency": { "type": "string" }
+                      }
+                    },
+                    "latency": { "type": "string" },
+                    "provider": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
