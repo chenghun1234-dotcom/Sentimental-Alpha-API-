@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://sentimental-alpha-api.yoursubdomain.workers.dev",
+      "url": "https://sentimental-alpha-api.wpbb1004.workers.dev",
       "description": "Production Worker Environment"
     }
   ],
