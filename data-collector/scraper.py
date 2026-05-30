@@ -102,12 +102,17 @@ def run_pipeline():
         total_score += score
         valid_counts += 1
         
-        # Log to DB
+        # Log to DB conforming to database schema
         supabase.table("sentiment_logs").insert({
-            "source": "news",
-            "raw_text": headline,
+            "symbol": "BTC",
             "sentiment_score": score,
-            "urgency": vibe.get("urgency", "low")
+            "vibe_label": vibe.get("urgency", "low"),
+            "insight": headline,
+            "metadata": {
+                "source": "news",
+                "urgency": vibe.get("urgency", "low"),
+                "raw_text": headline
+            }
         }).execute()
 
     # 4. Final Alpha Score Calculation

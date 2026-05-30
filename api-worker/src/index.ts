@@ -22,24 +22,28 @@ app.get('/', (c) => {
   })
 })
 
-// Basic / Pro Tier: Fetch latest pre-calculated score
+// Basic / Pro Tier: Fetch latest pre-calculated sentiment metrics
 app.get('/v1/sentiment', async (c) => {
   const supabase = getSupabase(c.env)
+  const symbol = c.req.query('symbol') || 'BTC'
   
   const { data, error } = await supabase
-    .from('alpha_scores')
-    .select('*')
-    .order('timestamp', { ascending: false })
+    .from('sentiment_logs')
+    .select('symbol, sentiment_score, vibe_label, insight, created_at')
+    .eq('symbol', symbol)
+    .order('created_at', { ascending: false })
     .limit(1)
-    .single()
 
   if (error) return c.json({ error: error.message }, 500)
+  if (!data || data.length === 0) return c.json({ error: "No sentiment data found for this symbol" }, 404)
   
+  const record = data[0]
   return c.json({
-    score: data.final_score,
-    community_vibe: data.community_vibe,
-    timestamp: data.timestamp,
-    provider: "Sentimental-Alpha-v1"
+    symbol: record.symbol,
+    sentiment_score: record.sentiment_score,
+    vibe_label: record.vibe_label,
+    insight: record.insight,
+    last_updated: record.created_at
   })
 })
 
@@ -52,15 +56,16 @@ app.get('/v1/insights', async (c) => {
     .select('*')
     .order('created_at', { ascending: false })
     .limit(1)
-    .single()
 
   if (error) return c.json({ error: error.message }, 500)
+  if (!data || data.length === 0) return c.json({ error: "No market insights found" }, 404)
   
+  const record = data[0]
   return c.json({
-    emotion: data.dominant_emotion,
-    theme: data.market_theme,
-    summary: data.summary,
-    timestamp: data.created_at
+    emotion: record.dominant_emotion,
+    theme: record.market_theme,
+    summary: record.summary,
+    timestamp: record.created_at
   })
 })
 

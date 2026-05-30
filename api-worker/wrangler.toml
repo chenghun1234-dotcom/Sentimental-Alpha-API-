@@ -1,7 +1,7 @@
 name = "sentimental-alpha-api"
 main = "src/index.ts"
 compatibility_date = "2024-04-05"
-account_id = "eddd343eb4246ff47b97da4052801edd"
+account_id = "26f3000953ca9855bf0575b1f6b57e70"
 
 [vars]
 # SUPABASE_URL and SUPABASE_ANON_KEY should be set via secrets for security
